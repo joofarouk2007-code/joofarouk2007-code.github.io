@@ -1135,3 +1135,41 @@ p a,
   font-weight: 700;
   color: #18d26e;
 }
+
+/* =========================================================
+   Laboratory Work 12: Interactive Skill Status Selector
+   ========================================================= */
+
+.ucp-status-select {
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #ffffff;
+  border: 1px solid rgba(24, 210, 110, 0.35);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ucp-status-select:hover,
+.ucp-status-select:focus {
+  border-color: #18d26e;
+  box-shadow: 0 0 0 2px rgba(24, 210, 110, 0.2);
+}
+
+.ucp-status-select.status-planned {
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.ucp-status-select.status-progress {
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.ucp-status-select.status-completed {
+  color: #4ade80;
+  border-color: rgba(24, 210, 110, 0.55);
+}

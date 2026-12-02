@@ -242,3 +242,189 @@ document.addEventListener("DOMContentLoaded", () => {
     submitBtn.disabled = true;
   });
 });
+
+/* =========================================================
+   Laboratory Work 12: Interactive User Competency Progress Module
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const listPlanned = document.getElementById("ucp-list-planned");
+  const listProgress = document.getElementById("ucp-list-progress");
+  const listCompleted = document.getElementById("ucp-list-completed");
+
+  // Only execute on pages that contain the Kanban board (about.html)
+  if (!listPlanned || !listProgress || !listCompleted) return;
+
+  const STORAGE_KEY = "youssif_ucp_skills_v1";
+
+  // Initial array of 7 skills (20–80 XP each, total pool = 365 XP >= 300 XP)
+  const initialSkills = [
+    { id: 1, name: "Neural Networks Basics", status: "Planned", xp: 40, icon: "bi-cpu" },
+    { id: 2, name: "REST API Integration", status: "Planned", xp: 35, icon: "bi-cloud-arrow-up" },
+    { id: 3, name: "JavaScript DOM & Events", status: "In Progress", xp: 50, icon: "bi-filetype-js" },
+    { id: 4, name: "MATLAB Data Visualization", status: "In Progress", xp: 45, icon: "bi-graph-up" },
+    { id: 5, name: "HTML & CSS Layout", status: "Completed", xp: 60, icon: "bi-code-slash" },
+    { id: 6, name: "Python Data Structures", status: "Completed", xp: 70, icon: "bi-diagram-3" },
+    { id: 7, name: "C++ Algorithms", status: "Completed", xp: 65, icon: "bi-terminal" },
+  ];
+
+  // Function 1: Load skills from Local Storage or use initial defaults
+  function loadSkillsData() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      } catch (e) {
+        console.warn("Could not parse saved skills from Local Storage:", e);
+      }
+    }
+    return initialSkills.map((skill) => ({ ...skill }));
+  }
+
+  // Function 2: Save current skills state to Local Storage
+  function saveSkillsData(skillsList) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(skillsList));
+  }
+
+  let skills = loadSkillsData();
+
+  // Function 3: Dynamically render skill cards into the 3 Kanban categories
+  function renderSkillCards() {
+    listPlanned.innerHTML = "";
+    listProgress.innerHTML = "";
+    listCompleted.innerHTML = "";
+
+    let countPlanned = 0;
+    let countProgress = 0;
+    let countCompleted = 0;
+
+    skills.forEach((skill) => {
+      const card = document.createElement("div");
+      card.className = "ucp-skill-card";
+
+      const statusClass =
+        skill.status === "Completed"
+          ? "status-completed"
+          : skill.status === "In Progress"
+          ? "status-progress"
+          : "status-planned";
+
+      card.innerHTML = `
+        <div class="ucp-skill-title">
+          <i class="bi ${skill.icon || "bi-code-square"}"></i>
+          <h5>${skill.name}</h5>
+        </div>
+        <div class="ucp-skill-meta">
+          <select class="ucp-status-select ${statusClass}" aria-label="Change status for ${skill.name}">
+            <option value="Planned" ${skill.status === "Planned" ? "selected" : ""}>Planned</option>
+            <option value="In Progress" ${skill.status === "In Progress" ? "selected" : ""}>In Progress</option>
+            <option value="Completed" ${skill.status === "Completed" ? "selected" : ""}>Completed</option>
+          </select>
+          <span class="ucp-xp-tag">${skill.xp} XP</span>
+        </div>
+      `;
+
+      // Attach status change handler
+      const selectEl = card.querySelector(".ucp-status-select");
+      selectEl.addEventListener("change", (event) => {
+        handleStatusChange(skill.id, event.target.value);
+      });
+
+      if (skill.status === "Planned") {
+        listPlanned.appendChild(card);
+        countPlanned++;
+      } else if (skill.status === "In Progress") {
+        listProgress.appendChild(card);
+        countProgress++;
+      } else if (skill.status === "Completed") {
+        listCompleted.appendChild(card);
+        countCompleted++;
+      }
+    });
+
+    document.getElementById("ucp-count-planned").textContent = `${countPlanned} ${countPlanned === 1 ? "skill" : "skills"}`;
+    document.getElementById("ucp-count-progress").textContent = `${countProgress} ${countProgress === 1 ? "skill" : "skills"}`;
+    document.getElementById("ucp-count-completed").textContent = `${countCompleted} ${countCompleted === 1 ? "skill" : "skills"}`;
+  }
+
+  // Function 4: Recalculate Earned XP, Level, Rank, and Level-to-Level Progress Bar
+  function updateProgressAndLevel() {
+    const earnedXP = skills
+      .filter((skill) => skill.status === "Completed")
+      .reduce((sum, skill) => sum + skill.xp, 0);
+
+    let level = 1;
+    let rank = "Beginner";
+    let minXP = 0;
+    let maxXP = 50;
+    let nextLabel = "Progress to Level 2 (Trainee)";
+
+    if (earnedXP >= 300) {
+      level = 4;
+      rank = "Professional";
+      minXP = 300;
+      maxXP = 300;
+      nextLabel = "Maximum Level Reached (Professional)";
+    } else if (earnedXP >= 150) {
+      level = 3;
+      rank = "Specialist";
+      minXP = 150;
+      maxXP = 300;
+      nextLabel = "Progress to Level 4 (Professional)";
+    } else if (earnedXP >= 50) {
+      level = 2;
+      rank = "Trainee";
+      minXP = 50;
+      maxXP = 150;
+      nextLabel = "Progress to Level 3 (Specialist)";
+    }
+
+    let percentage = 100;
+    let progressText = `100% (${earnedXP} XP — Max Level)`;
+
+    if (level < 4) {
+      percentage = Math.round(((earnedXP - minXP) / (maxXP - minXP)) * 100);
+      progressText = `${percentage}% (${earnedXP} / ${maxXP} XP)`;
+    }
+
+    document.getElementById("ucp-total-xp").textContent = `${earnedXP} XP`;
+    document.getElementById("ucp-level").textContent = `Level ${level}`;
+    document.getElementById("ucp-rank").textContent = rank;
+    document.getElementById("ucp-progress-label").textContent = nextLabel;
+    document.getElementById("ucp-progress-text").textContent = progressText;
+    document.getElementById("ucp-xp-bar-fill").style.width = `${percentage}%`;
+  }
+
+  // Function 5: Recalculate Skill Statistics
+  function updateStatistics() {
+    const totalSkills = skills.length;
+    const completedSkills = skills.filter((skill) => skill.status === "Completed").length;
+    const completionRate = totalSkills > 0 ? Math.round((completedSkills / totalSkills) * 100) : 0;
+
+    document.getElementById("ucp-stat-total").textContent = totalSkills;
+    document.getElementById("ucp-stat-completed").textContent = completedSkills;
+    document.getElementById("ucp-stat-rate").textContent = `${completionRate}%`;
+  }
+
+  // Orchestrator function when a skill status changes
+  function handleStatusChange(skillId, newStatus) {
+    const targetSkill = skills.find((s) => s.id === skillId);
+    if (!targetSkill) return;
+
+    targetSkill.status = newStatus;
+    saveSkillsData(skills);
+    renderModule();
+  }
+
+  function renderModule() {
+    renderSkillCards();
+    updateProgressAndLevel();
+    updateStatistics();
+  }
+
+  // Initial render on page load
+  renderModule();
+});
