@@ -141,35 +141,68 @@
 
         </div>
 
-        <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="600">
+        <form id="contact-form" class="php-email-form" data-aos="fade-up" data-aos-delay="600" novalidate>
           <div class="row gy-4">
 
             <div class="col-md-6">
-              <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+              <label for="firstName" class="form-label">First Name *</label>
+              <input type="text" id="firstName" name="firstName" class="form-control" placeholder="John" required>
+              <small class="error-msg text-danger" id="firstName-error"></small>
             </div>
 
-            <div class="col-md-6 ">
-              <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+            <div class="col-md-6">
+              <label for="lastName" class="form-label">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Smith" required>
+              <small class="error-msg text-danger" id="lastName-error"></small>
+            </div>
+
+            <div class="col-md-6">
+              <label for="email" class="form-label">Email Address *</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="john.smith@mail.to" required>
+              <small class="error-msg text-danger" id="email-error"></small>
+            </div>
+
+            <div class="col-md-6">
+              <label for="phone" class="form-label">Phone Number *</label>
+              <input type="text" id="phone" name="phone" class="form-control" placeholder="+370 6xx xxxxx" required>
+              <small class="error-msg text-danger" id="phone-error"></small>
             </div>
 
             <div class="col-md-12">
-              <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+              <label for="address" class="form-label">Address *</label>
+              <input type="text" id="address" name="address" class="form-control" placeholder="Sauletekio al. 11, Vilnius" required>
+              <small class="error-msg text-danger" id="address-error"></small>
             </div>
 
-            <div class="col-md-12">
-              <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+            <!-- 3 Rating Questions (Scale 1-10) -->
+            <div class="col-md-4">
+              <label for="ratingDesign" class="form-label">1. Website Design Rating (1–10) *</label>
+              <input type="number" id="ratingDesign" name="ratingDesign" class="form-control" min="1" max="10" placeholder="1-10" required>
+              <small class="error-msg text-danger" id="ratingDesign-error"></small>
             </div>
 
-            <div class="col-md-12 text-center">
-              <div class="loading">Loading</div>
-              <div class="error-message"></div>
-              <div class="sent-message">Your message has been sent. Thank you!</div>
+            <div class="col-md-4">
+              <label for="ratingContent" class="form-label">2. Content Clarity Rating (1–10) *</label>
+              <input type="number" id="ratingContent" name="ratingContent" class="form-control" min="1" max="10" placeholder="1-10" required>
+              <small class="error-msg text-danger" id="ratingContent-error"></small>
+            </div>
 
-              <button type="submit">Send Message</button>
+            <div class="col-md-4">
+              <label for="ratingOverall" class="form-label">3. Overall Experience Rating (1–10) *</label>
+              <input type="number" id="ratingOverall" name="ratingOverall" class="form-control" min="1" max="10" placeholder="1-10" required>
+              <small class="error-msg text-danger" id="ratingOverall-error"></small>
+            </div>
+
+            <div class="col-md-12 text-center d-flex justify-content-center gap-3">
+              <button type="submit" id="submit-btn" disabled>Submit</button>
+              <button type="button" id="clear-btn" class="btn-clear">Clear</button>
             </div>
 
           </div>
         </form><!-- End Contact Form -->
+
+        <!-- Output Area Below Form -->
+        <div id="form-output" class="form-output-box mt-4" style="display: none;"></div>
 
       </div>
 
@@ -222,7 +255,11 @@
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
   <!-- Main JS File -->
+ <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
+
+</body>
 
 </body>
 

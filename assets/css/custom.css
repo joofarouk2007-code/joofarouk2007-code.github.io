@@ -1070,3 +1070,68 @@ p a,
   transform: translateY(-3px);
   transition: all 0.25s ease;
 }
+
+/* =========================================================
+   Laboratory Work 11: Contact Form & Output Styling
+   ========================================================= */
+
+#contact-form .form-label {
+  color: #a7f3d0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+#contact-form .form-control.is-invalid {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+}
+
+#contact-form .error-msg {
+  display: block;
+  min-height: 18px;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  color: #f87171 !important;
+}
+
+#contact-form button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#contact-form .btn-clear {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 10px 30px;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+#contact-form .btn-clear:hover {
+  border-color: #ef4444;
+  color: #f87171;
+}
+
+.form-output-box {
+  background: linear-gradient(135deg, rgba(24, 210, 110, 0.12), rgba(0, 180, 216, 0.1), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(24, 210, 110, 0.35);
+  border-radius: 14px;
+  padding: 24px 28px;
+  color: #ffffff;
+}
+
+.form-output-box p {
+  margin-bottom: 8px;
+  font-size: 0.98rem;
+}
+
+.form-output-box .average-result {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18d26e;
+}
